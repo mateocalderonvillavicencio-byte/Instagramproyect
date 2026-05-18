@@ -1,0 +1,219 @@
+<!-- PHONE STATUS BAR -->
+<div class="phone-status-bar">
+  <div class="status-left">
+    <span class="status-time">{{ currentTime }}</span>
+  </div>
+  <div class="status-notch"></div>
+  <div class="status-right">
+    <!-- 5G label -->
+    <span class="status-5g">5G</span>
+    <!-- Signal bars -->
+    <svg class="status-signal" width="16" height="12" viewBox="0 0 16 12">
+      <rect x="0" y="9" width="3" height="3" rx="0.5" fill="#fff"/>
+      <rect x="4" y="6" width="3" height="6" rx="0.5" fill="#fff"/>
+      <rect x="8" y="3" width="3" height="9" rx="0.5" fill="#fff"/>
+      <rect x="12" y="0" width="3" height="12" rx="0.5" fill="#fff"/>
+    </svg>
+    <!-- Battery -->
+    <div class="status-battery">
+      <div class="battery-body">
+        <div class="battery-fill"></div>
+      </div>
+      <div class="battery-tip"></div>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div class="ig-header">
+  <button class="ig-icon-btn" (click)="goNewPost()" title="Nueva historia">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line>
+    </svg>
+  </button>
+  <h1 class="ig-logo">Instagram</h1>
+  <button class="ig-icon-btn" (click)="goFriends()" title="Notificaciones">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+  </button>
+</div>
+
+<!-- CONTENT -->
+<ion-content class="feed-content">
+
+  <!-- STORIES -->
+  <div class="stories-container">
+    <div class="story-item">
+      <div class="story-avatar-wrap my-story">
+        <img src="https://placehold.co/64x64/333/ccc?text=Yo" alt="Tu historia" class="story-avatar">
+        <div class="story-add-badge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        </div>
+      </div>
+      <span class="story-name">Tu historia</span>
+    </div>
+    
+    <div class="story-item" *ngFor="let friend of stories">
+      <div class="story-avatar-wrap has-story">
+        <div class="story-ring"></div>
+        <img src="https://placehold.co/64x64/444/eee?text={{ (friend.username || friend.name || 'U')[0].toUpperCase() }}" alt="Historia" class="story-avatar">
+      </div>
+      <span class="story-name">{{ friend.username || friend.name }}</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- POSTS -->
+  <div class="posts-container">
+    <div class="post-card" *ngFor="let p of posts">
+      
+      <!-- Post header -->
+      <div class="post-header">
+        <div class="post-avatar">
+          <img src="https://placehold.co/32x32/333/eee?text={{ (p.user?.profile?.username || p.user?.name || 'U')[0].toUpperCase() }}" alt="avatar" />
+        </div>
+        <div class="post-user-info">
+          <div class="post-username">{{ p.user?.profile?.username || p.user?.name }}</div>
+          <!-- Music subtitle like in the screenshot -->
+          <div class="post-music" *ngIf="p.music || true">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+            <span>Original Audio</span>
+          </div>
+        </div>
+        <button class="post-more" (click)="openPostOptions(p)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Post image -->
+      <div class="post-image-container">
+        <img class="post-image" [src]="imgUrl(p)" alt="post" />
+      </div>
+
+      <!-- Post actions -->
+      <div class="post-actions">
+        <div class="post-actions-left">
+          <button class="action-btn" (click)="like(p)">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" [class.liked]="p.liked">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </button>
+          <button class="action-btn" (click)="openComments(p)">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </button>
+          <button class="action-btn">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+          </button>
+        </div>
+        <button class="action-btn save-btn">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="19 21 12 16 5 21 5 3 19 3"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Likes count -->
+      <div class="post-likes" *ngIf="(p.likes?.length || 0) > 0">
+        <strong>{{ p.likes?.length || 0 }} Me gusta</strong>
+      </div>
+
+      <!-- Caption -->
+      <div class="post-caption" *ngIf="p.caption">
+        <span class="caption-username">{{ p.user?.profile?.username || p.user?.name }}</span>
+        {{ p.caption }}
+      </div>
+
+      <!-- View comments -->
+      <button class="view-comments-btn" *ngIf="(p.comments?.length || 0) > 0" (click)="openComments(p)">
+        Ver los {{ p.comments?.length }} comentarios
+      </button>
+
+    </div>
+  </div>
+
+</ion-content>
+
+<!-- BOTTOM NAV -->
+<div class="ig-bottom-nav">
+  <button class="nav-btn active" (click)="load()">
+    <!-- Home -->
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+    </svg>
+  </button>
+  <button class="nav-btn" (click)="goFriends()">
+    <!-- Search / Friends -->
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+  </button>
+  <button class="nav-btn" (click)="goNewPost()">
+    <!-- Create / Reels mock -->
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="18" height="18" rx="3"/>
+      <polygon points="10 8 16 12 10 16 10 8"/>
+    </svg>
+  </button>
+  <button class="nav-btn" (click)="goNewPost()">
+    <!-- Add Post -->
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="18" height="18" rx="4"/>
+      <line x1="12" y1="8" x2="12" y2="16"/>
+      <line x1="8" y1="12" x2="16" y2="12"/>
+    </svg>
+  </button>
+  <button class="nav-btn profile-btn" (click)="goProfile()">
+    <!-- Profile -->
+    <img src="https://placehold.co/26x26/333/ccc?text=Yo" alt="profile" class="nav-profile-img">
+  </button>
+</div>
+
+<!-- COMMENTS PANEL -->
+<div class="comments-panel" [class.open]="showComments">
+  <div class="comments-handle" (click)="closeComments()">
+    <div class="handle-bar"></div>
+  </div>
+  <div class="comments-panel-header">
+    <h3>Comentarios</h3>
+    <button class="close-comments" (click)="closeComments()">✕</button>
+  </div>
+  <div class="comments-list">
+    <div class="comment-item" *ngFor="let c of comments">
+      <div class="comment-avatar">
+        <img src="https://placehold.co/32x32/333/eee?text={{ (c.user?.profile?.username || c.user?.name || 'U')[0].toUpperCase() }}" alt="avatar"/>
+      </div>
+      <div class="comment-body">
+        <span class="comment-user">{{ c.user?.profile?.username || c.user?.name }}</span>
+        <span class="comment-text"> {{ c.content }}</span>
+      </div>
+    </div>
+    <div class="no-comments" *ngIf="comments.length === 0">
+      <p>Sé el primero en comentar</p>
+    </div>
+  </div>
+  <div class="comment-input-bar">
+    <div class="comment-avatar-sm">
+      <img src="https://placehold.co/28x28/333/ccc?text=Yo" alt="you"/>
+    </div>
+    <input 
+      class="comment-input" 
+      placeholder="Añade un comentario..." 
+      [(ngModel)]="newComment"
+      (keyup.enter)="sendComment()"
+    />
+    <button class="send-comment-btn" (click)="sendComment()" [disabled]="!newComment.trim()">
+      Publicar
+    </button>
+  </div>
+</div>
+
+<!-- Overlay -->
+<div class="comments-overlay" *ngIf="showComments" (click)="closeComments()"></div>

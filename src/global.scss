@@ -1,0 +1,188 @@
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/* ============================================
+   INSTAGRAM PHONE FRAME WRAPPER
+   ============================================ */
+
+:root {
+  --ig-blue: #0095f6;
+  --ig-border: #dbdbdb;
+  --ig-text: #262626;
+  --ig-text-secondary: #8e8e8e;
+  --ig-bg: #fafafa;
+  --ig-white: #ffffff;
+  --ig-gradient: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  --ig-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Desktop: show phone frame centered */
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #f0f0f0;
+  min-height: 100vh;
+}
+
+/* The ion-app becomes the phone frame on desktop */
+ion-app {
+  /* Reset Ionic defaults for desktop */
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: 390px !important;
+  height: 844px !important;
+  max-width: 390px !important;
+  max-height: 844px !important;
+  border-radius: 50px !important;
+  overflow: hidden !important;
+  
+  /* Phone frame shadow and border */
+  box-shadow:
+    0 0 0 2px #1a1a1a,
+    0 0 0 6px #2d2d2d,
+    0 0 0 8px #1a1a1a,
+    0 30px 80px rgba(0,0,0,0.5),
+    0 10px 30px rgba(0,0,0,0.3) !important;
+  
+  background: var(--ig-white) !important;
+}
+
+/* Desktop background */
+@media (min-width: 500px) {
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 20% 50%, rgba(240,148,51,0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(188,24,136,0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 60% 80%, rgba(0,149,246,0.1) 0%, transparent 50%),
+      #efefef;
+    z-index: -1;
+  }
+
+  /* Phone notch */
+  ion-app::before {
+    content: '';
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 126px;
+    height: 37px;
+    background: #1a1a1a;
+    border-radius: 20px;
+    z-index: 99999;
+    pointer-events: none;
+  }
+
+  /* Side buttons */
+  body::after {
+    content: '';
+    position: fixed;
+    top: 50%;
+    left: calc(50% - 203px);
+    transform: translateY(-50%);
+    width: 4px;
+    height: 120px;
+    background: #2d2d2d;
+    border-radius: 3px 0 0 3px;
+    z-index: 9999;
+    box-shadow: 0 -50px 0 #2d2d2d, 0 50px 0 #2d2d2d;
+    pointer-events: none;
+  }
+}
+
+/* ============================================
+   INSTAGRAM GLOBAL STYLES
+   ============================================ */
+
+ion-content {
+  --background: var(--ig-white);
+  font-family: var(--ig-font);
+}
+
+ion-header {
+  &::after { display: none; }
+}
+
+ion-toolbar {
+  --background: var(--ig-white);
+  --border-color: var(--ig-border);
+  --border-width: 0 0 1px 0;
+  --color: var(--ig-text);
+  --padding-start: 16px;
+  --padding-end: 16px;
+}
+
+ion-title {
+  font-family: 'Billabong', cursive;
+  font-size: 28px;
+  color: var(--ig-text);
+  padding: 0;
+}
+
+ion-button {
+  --border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  font-family: var(--ig-font);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+ion-item {
+  --background: var(--ig-white);
+  --border-color: var(--ig-border);
+  --color: var(--ig-text);
+  font-family: var(--ig-font);
+}
+
+ion-input {
+  font-family: var(--ig-font);
+  --color: var(--ig-text);
+  --placeholder-color: var(--ig-text-secondary);
+}
+
+ion-label {
+  font-family: var(--ig-font);
+}
+
+ion-list {
+  background: var(--ig-white) !important;
+}
+
+/* Hide scrollbar globally and for Ionic components */
+::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+* {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+/* Specific for ion-content to ensure shadow DOM elements don't show scrollbars */
+ion-content {
+  --offset-bottom: 0px !important;
+  --offset-top: 0px !important;
+  &::part(scroll) {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}

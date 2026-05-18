@@ -1,0 +1,97 @@
+<!-- PHONE STATUS BAR -->
+<div class="phone-status-bar">
+  <div class="status-left">
+    <span class="status-time">{{ currentTime }}</span>
+  </div>
+  <div class="status-notch"></div>
+  <div class="status-right">
+    <span class="status-5g">5G</span>
+    <svg class="status-signal" width="16" height="12" viewBox="0 0 16 12">
+      <rect x="0" y="9" width="3" height="3" rx="0.5" fill="#fff"/>
+      <rect x="4" y="6" width="3" height="6" rx="0.5" fill="#fff"/>
+      <rect x="8" y="3" width="3" height="9" rx="0.5" fill="#fff"/>
+      <rect x="12" y="0" width="3" height="12" rx="0.5" fill="#fff"/>
+    </svg>
+    <div class="status-battery">
+      <div class="battery-body"><div class="battery-fill"></div></div>
+      <div class="battery-tip"></div>
+    </div>
+  </div>
+</div>
+
+<ion-content class="login-content">
+  <div class="login-wrapper">
+
+    <!-- Logo -->
+    <div class="logo-section">
+      <div class="logo-icon">
+        <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+          <defs>
+            <linearGradient id="igGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" style="stop-color:#f09433"/>
+              <stop offset="25%" style="stop-color:#e6683c"/>
+              <stop offset="50%" style="stop-color:#dc2743"/>
+              <stop offset="75%" style="stop-color:#cc2366"/>
+              <stop offset="100%" style="stop-color:#bc1888"/>
+            </linearGradient>
+          </defs>
+          <rect width="56" height="56" rx="16" fill="url(#igGrad)"/>
+          <rect x="14" y="14" width="28" height="28" rx="8" stroke="white" stroke-width="2.5" fill="none"/>
+          <circle cx="28" cy="28" r="7" stroke="white" stroke-width="2.5" fill="none"/>
+          <circle cx="37" cy="19" r="2" fill="white"/>
+        </svg>
+      </div>
+      <h1 class="logo-text">Instagram</h1>
+    </div>
+
+    <!-- Tabs -->
+    <div class="auth-tabs">
+      <button class="tab-btn" [class.active]="!isRegister" (click)="isRegister = false">
+        Entrar
+      </button>
+      <button class="tab-btn" [class.active]="isRegister" (click)="isRegister = true">
+        Registrarse
+      </button>
+    </div>
+
+    <!-- Form -->
+    <div class="form-card">
+
+      <div class="ig-input-group" *ngIf="isRegister">
+        <input class="ig-input" type="text" placeholder="Nombre completo" [(ngModel)]="name" />
+      </div>
+      <div class="ig-input-group" *ngIf="isRegister">
+        <input class="ig-input" type="text" placeholder="Nombre de usuario" [(ngModel)]="username" />
+      </div>
+      <div class="ig-input-group">
+        <input class="ig-input" type="email" placeholder="Correo electrónico" [(ngModel)]="email" />
+      </div>
+      <div class="ig-input-group">
+        <input class="ig-input" type="password" placeholder="Contraseña" [(ngModel)]="password" />
+      </div>
+
+      <button class="ig-btn-primary" (click)="submit()">
+        {{ isRegister ? 'Crear cuenta' : 'Entrar' }}
+      </button>
+
+      <div class="error-msg" *ngIf="error">
+        <span>⚠️ {{ error }}</span>
+      </div>
+
+    </div>
+
+    <!-- Divider -->
+    <div class="divider" *ngIf="!isRegister">
+      <span>o</span>
+    </div>
+
+    <!-- Bottom note -->
+    <p class="bottom-note">
+      {{ isRegister ? '¿Ya tienes una cuenta?' : '¿No tienes una cuenta?' }}
+      <strong (click)="isRegister = !isRegister">
+        {{ isRegister ? 'Entrar' : 'Regístrate' }}
+      </strong>
+    </p>
+
+  </div>
+</ion-content>

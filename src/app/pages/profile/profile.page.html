@@ -1,0 +1,214 @@
+<!-- PHONE STATUS BAR -->
+<div class="phone-status-bar">
+  <div class="status-left"><span class="status-time">{{ currentTime }}</span></div>
+  <div class="status-notch"></div>
+  <div class="status-right">
+    <span class="status-5g">5G</span>
+    <svg class="status-signal" width="16" height="12" viewBox="0 0 16 12">
+      <rect x="0" y="9" width="3" height="3" rx="0.5" fill="#fff"/>
+      <rect x="4" y="6" width="3" height="6" rx="0.5" fill="#fff"/>
+      <rect x="8" y="3" width="3" height="9" rx="0.5" fill="#fff"/>
+      <rect x="12" y="0" width="3" height="12" rx="0.5" fill="#fff"/>
+    </svg>
+    <div class="status-battery">
+      <div class="battery-body"><div class="battery-fill"></div></div>
+      <div class="battery-tip"></div>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div class="ig-header">
+  <button class="ig-icon-btn" (click)="goNewPost()">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line>
+    </svg>
+  </button>
+  <div class="header-username">
+    <span>{{ profile?.username || 'perfil' }}</span>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+  </div>
+  <div class="header-right">
+    <!-- Threads icon -->
+    <button class="ig-icon-btn">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.5 12.068V12c0-3.507.875-6.36 2.52-8.44C5.87 1.23 8.59.008 12.179 0h.014c2.746.018 5.143.908 6.928 2.573 1.718 1.604 2.697 3.844 2.877 6.498l.002.043v.085l-2.127.127-.002-.045c-.148-2.051-.882-3.72-2.124-4.872-1.203-1.116-2.946-1.725-5.054-1.74-2.691.018-4.823.99-6.342 2.887C4.811 7.3 4.142 9.508 4.142 12v.068c0 2.494.669 4.703 1.934 6.383 1.53 1.9 3.69 2.874 6.418 2.892 2.42-.017 4.073-.645 5.25-1.98.957-1.09 1.513-2.677 1.649-4.718v-.052H12.2v-2.139h9.334v.056c-.19 3.064-1.09 5.428-2.676 7.018C17.3 22.867 15.038 24 12.186 24z"/>
+      </svg>
+    </button>
+    <button class="ig-icon-btn">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<ion-content class="profile-content">
+
+  <!-- PROFILE INFO SECTION -->
+  <div class="profile-info-section">
+
+    <!-- Avatar + Stats -->
+    <div class="avatar-stats-row">
+      <div class="avatar-wrap">
+        <img
+          [src]="profile?.avatar ? base + profile.avatar : 'https://placehold.co/80x80/333/ccc?text=' + (profile?.username || 'U')[0].toUpperCase()"
+          alt="avatar" class="avatar-img"
+        />
+        <div class="avatar-story-badge">No me decido...</div>
+        <button class="avatar-add-btn">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-item">
+          <span class="stat-number">{{ profile?.posts_count ?? 0 }}</span>
+          <span class="stat-label">publicaciones</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">{{ profile?.followers_count ?? 0 }}</span>
+          <span class="stat-label">seguidores</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">{{ profile?.following_count ?? 0 }}</span>
+          <span class="stat-label">seguidos</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Name & Bio -->
+    <div class="name-bio">
+      <p class="display-name">{{ profile?.name }}</p>
+      <p class="bio" *ngIf="profile?.bio">{{ profile?.bio }}</p>
+    </div>
+
+    <!-- Links row -->
+    <div class="links-row">
+      <div class="threads-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#a8a8a8">
+          <path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.5 12.068V12c0-3.507.875-6.36 2.52-8.44C5.87 1.23 8.59.008 12.179 0h.014c2.746.018 5.143.908 6.928 2.573 1.718 1.604 2.697 3.844 2.877 6.498l.002.043v.085l-2.127.127-.002-.045c-.148-2.051-.882-3.72-2.124-4.872-1.203-1.116-2.946-1.725-5.054-1.74-2.691.018-4.823.99-6.342 2.887C4.811 7.3 4.142 9.508 4.142 12v.068c0 2.494.669 4.703 1.934 6.383 1.53 1.9 3.69 2.874 6.418 2.892 2.42-.017 4.073-.645 5.25-1.98.957-1.09 1.513-2.677 1.649-4.718v-.052H12.2v-2.139h9.334v.056c-.19 3.064-1.09 5.428-2.676 7.018C17.3 22.867 15.038 24 12.186 24z"/>
+        </svg>
+        <span>{{ profile?.username }}</span>
+      </div>
+      <button class="add-link-btn">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        Agregar
+      </button>
+    </div>
+
+    <!-- Professional Panel -->
+    <div class="pro-panel">
+      <div class="pro-panel-text">
+        <strong>Panel profesional</strong>
+        <span>39 visualizaciones en los últimos 30 días.</span>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-btns-row">
+      <button class="action-btn-dark">Editar perfil</button>
+      <button class="action-btn-dark">Compartir perfil</button>
+    </div>
+  </div>
+
+  <!-- STORIES (Highlights) -->
+  <div class="highlights-row">
+    <div class="highlight-item">
+      <div class="highlight-circle">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+      </div>
+      <span class="highlight-label">Nuevo</span>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="profile-tabs">
+    <button class="tab-btn" [class.active]="activeTab === 'grid'" (click)="activeTab = 'grid'">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/>
+      </svg>
+    </button>
+    <button class="tab-btn" [class.active]="activeTab === 'reels'" (click)="activeTab = 'reels'">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+      </svg>
+    </button>
+    <button class="tab-btn" [class.active]="activeTab === 'collab'" (click)="activeTab = 'collab'">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+        <polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+      </svg>
+    </button>
+    <button class="tab-btn" [class.active]="activeTab === 'tagged'" (click)="activeTab = 'tagged'">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line>
+      </svg>
+    </button>
+  </div>
+
+  <!-- POSTS GRID -->
+  <div class="posts-grid" *ngIf="activeTab === 'grid'">
+    <div class="grid-item" *ngFor="let p of posts" (click)="openPost(p)">
+      <img [src]="p.image_url || (base + p.image)" alt="post" class="grid-img"/>
+    </div>
+
+    <!-- Empty state -->
+    <div class="empty-grid" *ngIf="posts.length === 0">
+      <div class="empty-icon">
+        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#444" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="8" height="8" rx="1"/><rect x="14" y="2" width="8" height="8" rx="1"/>
+          <rect x="2" y="14" width="8" height="8" rx="1"/><rect x="14" y="14" width="8" height="8" rx="1"/>
+        </svg>
+      </div>
+      <p>Aún no hay publicaciones</p>
+      <button class="first-post-btn" (click)="goNewPost()">Crea tu primera publicación</button>
+    </div>
+  </div>
+
+  <!-- REELS empty -->
+  <div class="empty-tab" *ngIf="activeTab !== 'grid'">
+    <div class="empty-icon-lg">
+      <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#444" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2"></rect>
+      </svg>
+    </div>
+    <p>Nada aquí todavía</p>
+  </div>
+
+</ion-content>
+
+<!-- BOTTOM NAV -->
+<div class="ig-bottom-nav">
+  <button class="nav-btn" (click)="goFeed()">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+    </svg>
+  </button>
+  <button class="nav-btn" (click)="goFeed()">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2"></rect>
+    </svg>
+  </button>
+  <button class="nav-btn" (click)="goNewPost()">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"></path>
+      <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor"></polygon>
+    </svg>
+  </button>
+  <button class="nav-btn" (click)="goFriends()">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+  </button>
+  <button class="nav-btn active">
+    <img [src]="'https://placehold.co/26x26/555/ccc?text=' + (profile?.username || 'U')[0].toUpperCase()" alt="profile" class="nav-profile-img">
+  </button>
+</div>
