@@ -51,13 +51,13 @@
 
     <!-- Avatar + Stats -->
     <div class="avatar-stats-row">
-      <div class="avatar-wrap">
+      <div class="avatar-wrap" (click)="uploadAvatar()" style="cursor: pointer;">
         <img
           [src]="profile?.avatar ? base + profile.avatar : 'https://placehold.co/80x80/333/ccc?text=' + (profile?.username || 'U')[0].toUpperCase()"
           alt="avatar" class="avatar-img"
         />
         <div class="avatar-story-badge">No me decido...</div>
-        <button class="avatar-add-btn">
+        <button class="avatar-add-btn" (click)="uploadAvatar()">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
             <line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line>
           </svg>

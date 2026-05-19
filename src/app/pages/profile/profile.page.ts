@@ -21,6 +21,7 @@ export class ProfilePage implements OnInit, OnDestroy {
   activeTab = 'grid';
   currentTime = '';
   private clockInterval: any;
+  private avatarFileInput: any;
 
   constructor(
     private api: Api,
@@ -201,4 +202,31 @@ export class ProfilePage implements OnInit, OnDestroy {
   goFeed() { this.router.navigateByUrl('/feed'); }
   goNewPost() { this.router.navigateByUrl('/new-post'); }
   goFriends() { this.router.navigateByUrl('/friends'); }
+
+  uploadAvatar() {
+    const isOwnProfile = !this.route.snapshot.paramMap.get('identifier');
+    if (!isOwnProfile) return;
+
+    if (!this.avatarFileInput) {
+      this.avatarFileInput = document.createElement('input');
+      this.avatarFileInput.type = 'file';
+      this.avatarFileInput.accept = 'image/*';
+      this.avatarFileInput.addEventListener('change', (e: any) => this.onAvatarSelected(e));
+    }
+    this.avatarFileInput.click();
+  }
+
+  onAvatarSelected(event: any) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    this.api.updateAvatar(file).subscribe({
+      next: (res: any) => {
+        if (this.profile && res.avatar) {
+          this.profile.avatar = res.avatar;
+        }
+      },
+      error: (err) => console.error('Error al subir avatar:', err)
+    });
+  }
 }

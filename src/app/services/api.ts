@@ -90,4 +90,15 @@ export class Api {
     return this.http.delete(this.apiUrl + `posts/${id}`, this.authHeaders());
   }
 
+  createStory(file: File) {
+    const fd = new FormData();
+    fd.append('image', file);
+    return this.http.post(this.apiUrl + 'stories', fd, this.authHeaders());
+  }
+
+  updateAvatar(file: File) {
+    const fd = new FormData();
+    fd.append('avatar', file);
+    return this.http.post(this.apiUrl + 'profile/avatar', fd, this.authHeaders());
+  }
 }

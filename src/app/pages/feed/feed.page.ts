@@ -28,6 +28,7 @@ export class FeedPage implements OnInit, OnDestroy {
   currentTime: string = '';
   currentUser: any = null;
   private clockInterval: any;
+  storyFileInput: any;
 
   constructor(
     private api: Api,
@@ -92,7 +93,19 @@ export class FeedPage implements OnInit, OnDestroy {
   }
 
   like(p: any) {
-    this.api.likePost(p.id).subscribe(() => this.load());
+    p.liked = !p.liked;
+    if (p.liked) {
+      p.likes = p.likes || [];
+      p.likes.push({ id: Date.now() });
+    } else if (p.likes) {
+      p.likes.pop();
+    }
+    this.api.likePost(p.id).subscribe({
+      error: () => {
+        p.liked = !p.liked;
+        if (p.likes) p.likes.pop();
+      }
+    });
   }
 
   goNewPost() { this.router.navigateByUrl('/new-post'); }
@@ -172,5 +185,30 @@ export class FeedPage implements OnInit, OnDestroy {
     }
 
     this.router.navigateByUrl(`/profile/${identifier}`);
+  }
+
+  uploadStory() {
+    if (!this.storyFileInput) {
+      this.storyFileInput = document.createElement('input');
+      this.storyFileInput.type = 'file';
+      this.storyFileInput.accept = 'image/*';
+      this.storyFileInput.addEventListener('change', (e: any) => this.onStorySelected(e));
+    }
+    this.storyFileInput.click();
+  }
+
+  onStorySelected(event: any) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    this.api.createStory(file).subscribe({
+      next: (res: any) => {
+        const newStory = res.user || this.currentUser;
+        if (newStory) {
+          this.stories.unshift(newStory);
+        }
+      },
+      error: (err) => console.error('Error al subir historia:', err)
+    });
   }
 }
