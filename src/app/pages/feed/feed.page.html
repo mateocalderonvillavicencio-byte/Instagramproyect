@@ -71,10 +71,10 @@
       
       <!-- Post header -->
       <div class="post-header">
-        <div class="post-avatar">
+        <div class="post-avatar" (click)="openUserProfile(p.user)">
           <img src="https://placehold.co/32x32/333/eee?text={{ (p.user?.profile?.username || p.user?.name || 'U')[0].toUpperCase() }}" alt="avatar" />
         </div>
-        <div class="post-user-info">
+        <div class="post-user-info" (click)="openUserProfile(p.user)">
           <div class="post-username">{{ p.user?.profile?.username || p.user?.name }}</div>
           <!-- Music subtitle like in the screenshot -->
           <div class="post-music" *ngIf="p.music || true">

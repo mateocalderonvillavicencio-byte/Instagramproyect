@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Auth } from './auth';
+import { environment } from '../../environments/environment';
 
 
 @Injectable({
@@ -8,7 +9,7 @@ import { Auth } from './auth';
 })
 export class Api {
 
-  private apiUrl = 'http://127.0.0.1:8000/api/';
+  private apiUrl = `${environment.apiUrl}/`;
 
   constructor(private http: HttpClient, private auth: Auth) {}
 
@@ -71,6 +72,14 @@ export class Api {
       this.apiUrl + `users/search?username=${encodeURIComponent(username)}`,
       this.authHeaders()
     );
+  }
+
+  getUserProfile(userId: number) {
+    return this.http.get<any>(this.apiUrl + `users/${userId}`, this.authHeaders());
+  }
+
+  getUserPosts(userId: number) {
+    return this.http.get<any>(this.apiUrl + `users/${userId}/posts`, this.authHeaders());
   }
 
   getProfile() {

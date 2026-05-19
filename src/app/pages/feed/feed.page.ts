@@ -5,6 +5,7 @@ import { IonContent, AlertController } from '@ionic/angular/standalone';
 import { Router } from '@angular/router';
 import { Api } from '../../services/api';
 import { Auth } from '../../services/auth';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-feed',
@@ -17,7 +18,7 @@ export class FeedPage implements OnInit, OnDestroy {
 
   posts: any[] = [];
   stories: any[] = [];
-  base = 'http://127.0.0.1:8000/storage/';
+  base = `${environment.storageUrl}/`;
 
   selectedPost: any = null;
   newComment = '';
@@ -157,5 +158,19 @@ export class FeedPage implements OnInit, OnDestroy {
         this.router.navigateByUrl('/login', { replaceUrl: true });
       }
     });
+  }
+
+  openUserProfile(user: any) {
+    if (!user) {
+      return;
+    }
+
+    const username = user.profile?.username || user.username || user.name;
+    const identifier = username ? encodeURIComponent(username) : user.id;
+    if (!identifier) {
+      return;
+    }
+
+    this.router.navigateByUrl(`/profile/${identifier}`);
   }
 }
